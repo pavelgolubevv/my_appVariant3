@@ -4,7 +4,8 @@ import os
 import PyQt5
 plugins = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "plugins", "platforms")
 os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = plugins
-from PyQt5.QtWidgets import QApplication, QMainWindow, QTabWidget
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import QApplication, QMainWindow, QTabWidget, QLabel
 from input_tab import InputTab
 from chart_tab import ChartTab
 
@@ -24,7 +25,9 @@ class MainWindow(QMainWindow):
         if index == 1:
             self.chart_tab.load_years()
 
-
+        self.name_label = QLabel("Разработчик: Голубев П.С.")
+        self.name_label.setAlignment(Qt.AlignCenter)
+        self.statusBar().addPermanentWidget(self.name_label)
 if __name__ == '__main__':
     app = QApplication(sys.argv)
     w = MainWindow()
